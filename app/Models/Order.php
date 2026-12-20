@@ -20,11 +20,16 @@ class Order extends Model
         'subtotal',
         'shipping_cost',
         'total_amount',
+        'total',
         'status',
         'payment_status',
         'payment_method',
         'notes',
         'ordered_at',
+        'shipping_courier',
+        'tracking_number',
+        'shipped_at',
+        'delivered_at',
     ];
 
     protected function casts(): array
@@ -33,7 +38,10 @@ class Order extends Model
             'subtotal' => 'decimal:2',
             'shipping_cost' => 'decimal:2',
             'total_amount' => 'decimal:2',
+            'total' => 'decimal:2',
             'ordered_at' => 'datetime',
+            'shipped_at' => 'datetime',
+            'delivered_at' => 'datetime',
         ];
     }
 

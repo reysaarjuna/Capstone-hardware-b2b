@@ -16,19 +16,22 @@ return new class extends Migration
                 ->cascadeOnDelete();
 
             $table->foreignId('product_id')
-                ->nullable()
                 ->constrained('products')
-                ->nullOnDelete();
+                ->restrictOnDelete();
 
-            // Snapshot produk saat transaksi
+            // Snapshot data produk saat transaksi
             $table->string('product_name', 150);
-            $table->string('sku', 100)->nullable();
+            $table->string('sku', 100);
 
-            $table->decimal('price', 15, 2);
+            $table->decimal('unit_price', 15, 2);
+
             $table->unsignedInteger('quantity');
+
             $table->decimal('subtotal', 15, 2);
 
             $table->timestamps();
+
+            $table->index('order_id');
         });
     }
 
