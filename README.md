@@ -1,58 +1,157 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# DESNET Hardware B2B E-Commerce
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Platform E-Commerce Business-to-Business (B2B) untuk Produk Perangkat Jaringan dan Infrastruktur IT**
 
-## About Laravel
+## Tentang Proyek
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+DESNET Hardware B2B E-Commerce merupakan aplikasi berbasis web yang dikembangkan untuk memfasilitasi aktivitas jual beli perangkat jaringan dan infrastruktur teknologi informasi secara online.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Aplikasi ini menyediakan sistem transaksi bagi pelanggan serta sistem administrasi bagi pengelola toko. Platform dirancang dengan pemisahan hak akses berdasarkan role pengguna, yaitu administrator dan customer.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Fitur Utama
 
-## Learning Laravel
+### Customer
+- Registrasi dan login akun.
+- Melihat katalog produk.
+- Melihat kategori produk.
+- Melihat detail produk.
+- Pencarian dan penyaringan produk.
+- Keranjang belanja.
+- Checkout pesanan.
+- Informasi keberhasilan pemesanan.
+- Riwayat dan detail transaksi.
+- Pengelolaan informasi akun.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Administrator
+- Dashboard administrasi.
+- Manajemen produk.
+- Manajemen kategori.
+- Manajemen pesanan.
+- Manajemen pelanggan (dalam pengembangan).
+- Laporan dan analitik penjualan.
+- Ringkasan transaksi dan produk terlaris.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Keamanan
+- Autentikasi pengguna.
+- Pembatasan akses berdasarkan role.
+- Middleware untuk halaman administrator.
+- Autentikasi API menggunakan Laravel Sanctum.
+- Validasi data pada sisi server.
+- Perlindungan CSRF pada form yang relevan.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Teknologi yang Digunakan
 
-## Agentic Development
+| Teknologi | Kegunaan |
+|---|---|
+| Laravel | Backend dan framework aplikasi |
+| PHP | Bahasa pemrograman backend |
+| MySQL | Database relasional |
+| Blade | Template halaman |
+| HTML5 | Struktur halaman |
+| CSS3 | Desain antarmuka |
+| JavaScript | Interaksi frontend |
+| Vite | Build dan pengelolaan aset |
+| Laravel Sanctum | Autentikasi API |
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Struktur Aplikasi
 
-```bash
-composer require laravel/boost --dev
+- `app/Http/Controllers/` — pengelolaan logika aplikasi.
+- `app/Models/` — representasi model database.
+- `app/Http/Middleware/` — pengamanan akses.
+- `database/migrations/` — struktur database.
+- `resources/views/` — halaman storefront dan administrator.
+- `resources/css/` — stylesheet aplikasi.
+- `resources/js/` — JavaScript frontend.
+- `routes/web.php` — routing halaman web.
+- `routes/api.php` — routing API.
 
-php artisan boost:install
-```
+## Instalasi dan Menjalankan Aplikasi
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+1. Clone repository:
 
-## Contributing
+   ```bash
+   git clone https://github.com/reysaarjuna/Capstone-hardware-b2b.git
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+2. Masuk ke direktori proyek:
 
-## Code of Conduct
+   ```bash
+   cd Capstone-hardware-b2b
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+3. Instal dependency PHP:
 
-## Security Vulnerabilities
+   ```bash
+   composer install
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+4. Instal dependency frontend:
 
-## License
+   ```bash
+   npm install
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+5. Salin konfigurasi environment:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   Pada Windows, file dapat disalin secara manual.
+
+6. Buat application key:
+
+   ```bash
+   php artisan key:generate
+   ```
+
+7. Atur konfigurasi database melalui `.env`.
+
+8. Jalankan migration sesuai dokumentasi dan kondisi database proyek:
+
+   ```bash
+   php artisan migrate
+   ```
+
+9. Build aset frontend:
+
+   ```bash
+   npm run build
+   ```
+
+10. Jalankan aplikasi:
+
+   ```bash
+   php artisan serve
+   ```
+
+## Hak Akses
+
+Aplikasi memiliki dua jenis pengguna:
+
+- **Customer:** mengakses katalog, transaksi, keranjang, dan akun pelanggan.
+- **Administrator:** mengakses dashboard dan fitur pengelolaan aplikasi.
+
+Akun administrator harus dibuat melalui mekanisme provisioning yang disetujui pengelola aplikasi. Registrasi publik hanya menghasilkan akun customer.
+
+## Status Pengembangan
+
+Proyek telah memiliki implementasi storefront, autentikasi, transaksi, manajemen produk, kategori, pesanan, dashboard administrator, serta laporan penjualan.
+
+Pengembangan dan pengujian lanjutan mencakup integrasi keseluruhan sistem, penyempurnaan UI/UX, serta pengembangan fitur administrasi pelanggan.
+
+## Pengembang
+
+**Kelompok:** Brother Team
+
+**Anggota:**
+1. Iqbal Dwi Abdillah
+2. Berthrand Siraj Al Arif
+3. Muhammad Aktsaru  Dinar Aprilian
+4. Anan Maulana Rafi
+5. Reysa Arjuna Fathan Adabi
+
+
+## Lisensi
+
+Informasi lisensi dan atribusi aset mengikuti ketentuan yang disertakan dalam repository.
