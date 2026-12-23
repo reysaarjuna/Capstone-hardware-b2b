@@ -319,3 +319,87 @@ Jangan menganggap kode yang dihasilkan AI pasti benar.
 Selalu utamakan kode yang aman, mudah dipelihara, konsisten, dan dapat dikembangkan bersama oleh lima anggota kelompok.
 
 Tujuan utama adalah menghasilkan aplikasi E-Commerce Hardware PT DESNET yang profesional, stabil, aman, dan siap dikembangkan lebih lanjut.
+
+## 14. WORKFLOW PENGEMBANGAN DENGAN AI AGENT
+
+Gunakan workflow bertahap setiap kali mengerjakan fitur atau perubahan besar.
+
+### A. Tahap Analisis
+Sebelum menulis atau mengubah kode:
+
+1. Periksa struktur project dan file yang relevan.
+2. Periksa implementasi fitur yang sudah tersedia.
+3. Identifikasi hubungan antara frontend, backend, API, dan database.
+4. Identifikasi potensi konflik dengan fitur lain.
+5. Jangan langsung melakukan perubahan sebelum memahami implementasi yang ada.
+
+### B. Tahap Perencanaan
+Sebelum implementasi perubahan besar, berikan:
+
+1. Tujuan perubahan.
+2. Kondisi implementasi saat ini.
+3. Daftar file yang akan dibuat atau diubah.
+4. Penjelasan perubahan setiap file.
+5. Dampak terhadap database dan fitur lain.
+6. Risiko yang mungkin muncul.
+7. Rencana pengujian.
+
+Tunggu persetujuan pengembang sebelum menjalankan perubahan yang berisiko tinggi atau berdampak luas.
+
+### C. Tahap Implementasi
+Ketika melakukan implementasi:
+
+1. Kerjakan satu fitur atau satu ruang lingkup dalam satu waktu.
+2. Gunakan kode dan struktur project yang sudah tersedia.
+3. Hindari perubahan yang tidak berkaitan dengan permintaan.
+4. Jangan membuat fitur duplikat.
+5. Jangan mengganti teknologi atau arsitektur utama.
+6. Pertahankan kompatibilitas fitur yang sudah berjalan.
+
+### D. Tahap Pengujian
+Setelah implementasi:
+
+1. Periksa syntax dan error pada kode.
+2. Jalankan test yang relevan jika tersedia.
+3. Periksa integrasi API dan frontend.
+4. Periksa validasi dan hak akses pengguna.
+5. Periksa dampak perubahan terhadap fitur lama.
+6. Berikan langkah pengujian manual jika pengujian otomatis belum tersedia.
+
+Jangan menyatakan pengujian berhasil jika belum benar-benar dijalankan.
+
+### E. Tahap Pelaporan
+Setelah pekerjaan selesai, laporkan:
+
+- Ringkasan perubahan.
+- Daftar file yang diubah atau dibuat.
+- Fitur yang berhasil diimplementasikan.
+- Hasil pengujian yang benar-benar dijalankan.
+- Masalah yang masih ditemukan.
+- Langkah lanjutan yang disarankan.
+
+## 15. BATASAN KERJA AI AGENT
+
+1. Jangan mengerjakan seluruh aplikasi sekaligus dalam satu permintaan.
+2. Jangan melakukan refactor besar tanpa alasan dan persetujuan.
+3. Jangan menghapus atau mengganti fitur yang sudah berjalan tanpa persetujuan.
+4. Jangan menjalankan perintah yang berpotensi menghapus data tanpa persetujuan eksplisit.
+5. Jangan mengubah file milik fitur lain jika tidak diperlukan.
+6. Jangan menganggap asumsi AI sebagai fakta implementasi.
+7. Jika terdapat konflik antar-instruksi, utamakan keamanan data, stabilitas aplikasi, dan permintaan eksplisit pengembang.
+8. Jika terdapat informasi yang belum jelas, tanyakan sebelum mengambil keputusan yang berdampak besar.
+
+## 16. STANDAR KUALITAS DAN REGRESSION CHECK
+
+Setiap fitur baru harus memenuhi ketentuan berikut:
+
+1. Tidak merusak fitur yang sudah tersedia.
+2. Tidak menimbulkan duplikasi data atau logika.
+3. Memiliki validasi input yang sesuai.
+4. Memiliki autentikasi dan otorisasi yang sesuai.
+5. Mengikuti desain dan identitas visual project.
+6. Memiliki penanganan error yang jelas.
+7. Memiliki pengujian yang relevan.
+8. Tetap mengikuti arsitektur API-first project.
+
+Prioritaskan stabilitas, keamanan, dan kemudahan pemeliharaan dibandingkan kecepatan menghasilkan kode.

@@ -30,14 +30,13 @@
             </form>
 
             <div class="dcart-header-actions">
-                <a href="{{ route('store.account') }}" class="dcart-header-action">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.3 3.1-5 7-5s6.4 1.7 7 5"/></svg>
-                    <span>Akun Saya</span>
-                </a>
-                <a href="{{ route('store.cart') }}" class="dcart-header-action is-active">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 11.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="9.5" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
-                    <span>Keranjang</span>
-                </a>
+                @include('store.partials.account-navigation', ['variant' => 'cart'])
+                @if (session('auth_user.role') !== 'admin')
+                    <a href="{{ route('store.cart') }}" class="dcart-header-action is-active">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 11.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="9.5" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+                        <span>Keranjang</span>
+                    </a>
+                @endif
             </div>
         </div>
     </header>
@@ -47,6 +46,9 @@
             <a href="{{ route('store.home') }}">Beranda</a>
             <a href="{{ route('store.home') }}#kategori">Kategori</a>
             <a href="{{ route('store.catalog') }}">Produk</a>
+            @if (session('auth_user.role') === 'customer')
+                <a href="{{ route('store.orders.index') }}">Pesanan Saya</a>
+            @endif
             <a href="{{ route('store.home') }}#keunggulan">Tentang Kami</a>
             <a href="{{ route('store.home') }}#kontak">Kontak</a>
         </div>

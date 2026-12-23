@@ -18,11 +18,22 @@
     <!-- TOPBAR -->
     <div class="home-topbar">
         <div class="home-container home-topbar-inner">
-            <span>Solusi teknologi untuk mendukung bisnis Indonesia.</span>
-            <div>
-                <a href="#layanan">Layanan Kami</a>
-                <a href="#kontak">Hubungi DESNET</a>
-            </div>
+            @if (session('auth_user.role') === 'customer')
+                <span>Marketplace hardware dan networking untuk kebutuhan bisnis Anda.</span>
+                <div>
+                    <a href="{{ route('store.account') }}">Profil Saya</a>
+                    <a href="{{ route('store.cart') }}">Keranjang</a>
+                </div>
+            @elseif (session('auth_user.role') === 'admin')
+                <span>Selamat datang di DESNET Hardware Solutions.</span>
+                <div><a href="{{ route('admin.dashboard') }}">Dashboard Admin</a></div>
+            @else
+                <span>Solusi teknologi untuk mendukung bisnis Indonesia.</span>
+                <div>
+                    <a href="#layanan">Layanan Kami</a>
+                    <a href="#kontak">Hubungi DESNET</a>
+                </div>
+            @endif
         </div>
     </div>
 
@@ -49,31 +60,16 @@
             </form>
 
             <div class="home-header-actions">
-                @if (session()->has('auth_token'))
-                    <a href="{{ route('store.account') }}" class="home-action">
-                        <span class="home-action-icon"><i data-lucide="user-round"></i></span>
+                @include('store.partials.account-navigation', ['variant' => 'home'])
+                @if (session('auth_user.role') !== 'admin')
+                    <a href="{{ route('store.cart') }}" class="home-action">
+                        <span class="home-action-icon"><i data-lucide="shopping-cart"></i></span>
                         <span>
-                            <small>Selamat datang</small>
-                            <strong>Akun Saya</strong>
-                        </span>
-                    </a>
-                @else
-                    <a href="{{ route('store.login') }}" class="home-action">
-                        <span class="home-action-icon"><i data-lucide="user-round"></i></span>
-                        <span>
-                            <small>Selamat datang</small>
-                            <strong>Login / Daftar</strong>
+                            <small>Belanja Anda</small>
+                            <strong>Keranjang</strong>
                         </span>
                     </a>
                 @endif
-
-                <a href="{{ route('store.cart') }}" class="home-action">
-                    <span class="home-action-icon"><i data-lucide="shopping-cart"></i></span>
-                    <span>
-                        <small>Belanja Anda</small>
-                        <strong>Keranjang</strong>
-                    </span>
-                </a>
             </div>
 
         </div>
@@ -83,14 +79,166 @@
     <nav class="home-navigation">
         <div class="home-container home-navigation-inner">
             <a href="{{ route('store.home') }}" class="home-nav-active">Beranda</a>
-            <a href="#kategori">Kategori Produk</a>
-            <a href="{{ route('store.catalog') }}">Semua Produk</a>
-            <a href="#layanan">Solusi Bisnis</a>
-            <a href="#tentang">Tentang DESNET</a>
-            <a href="#kontak">Kontak</a>
+            @if (session('auth_user.role') === 'customer')
+                <a href="#kategori">Kategori</a>
+                <a href="#produk-unggulan">Produk Unggulan</a>
+                <a href="#katalog">Katalog Produk</a>
+                <a href="{{ route('store.orders.index') }}">Pesanan Saya</a>
+                <a href="{{ route('store.account') }}">Profil Saya</a>
+            @elseif (session('auth_user.role') === 'admin')
+                <a href="{{ route('admin.dashboard') }}">Dashboard Admin</a>
+                <a href="{{ route('store.catalog') }}">Katalog Produk</a>
+                <a href="#kategori">Kategori</a>
+            @else
+                <a href="#kategori">Kategori Produk</a>
+                <a href="{{ route('store.catalog') }}">Semua Produk</a>
+                <a href="#layanan">Solusi Bisnis</a>
+                <a href="#tentang">Tentang DESNET</a>
+                <a href="#kontak">Kontak</a>
+            @endif
         </div>
     </nav>
 
+    @if (session('auth_user.role') === 'customer')
+    <main class="home-marketplace">
+        <section class="market-welcome">
+            <div class="home-container market-welcome-inner">
+                <div class="market-welcome-copy" data-reveal="fade-up">
+                    <span class="home-section-label home-label-light">DESNET BUSINESS MARKETPLACE</span>
+                    <h1>Selamat datang, {{ session('auth_user.name', 'Pelanggan') }}</h1>
+                    <p>Temukan perangkat hardware dan networking untuk mendukung operasional bisnis Anda.</p>
+                    <a href="#katalog" class="home-btn-light">
+                        Mulai Belanja <i data-lucide="arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+                <div class="market-welcome-mark" aria-hidden="true">
+                    <i data-lucide="boxes"></i>
+                </div>
+            </div>
+        </section>
+
+        <section class="home-container market-promo" aria-label="Informasi belanja">
+            <div class="market-promo-icon" aria-hidden="true">
+                <i data-lucide="package-check"></i>
+            </div>
+            <div>
+                <span class="home-section-label">PENGADAAN BISNIS LEBIH PRAKTIS</span>
+                <h2>Semua kebutuhan hardware bisnis, dalam satu katalog.</h2>
+                <p>Jelajahi produk yang tersedia dan pilih perangkat sesuai kebutuhan perusahaan Anda.</p>
+            </div>
+            <a href="{{ route('store.catalog') }}" class="home-view-link">
+                Jelajahi katalog <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </a>
+        </section>
+
+        @include('store.partials.category-grid', ['containerClass' => 'home-container'])
+
+        <section class="home-section home-products-section market-featured-section" id="produk-unggulan">
+            <div class="home-container">
+                <div class="home-section-heading">
+                    <div>
+                        <span class="home-section-label">PILIHAN DESNET</span>
+                        <h2>Produk Unggulan</h2>
+                        <p>Produk terbaru yang tersedia di katalog DESNET.</p>
+                    </div>
+                    <a href="#katalog" class="home-view-link">Lihat semua produk →</a>
+                </div>
+                <div class="home-product-grid">
+                    @forelse ($featuredProducts as $product)
+                        <article class="home-product-card">
+                            <a href="{{ route('store.product.detail', $product->slug) }}" class="home-product-image">
+                                @if ($product->image)
+                                    <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" loading="lazy">
+                                @else
+                                    <div class="home-product-placeholder">
+                                        <span>HARDWARE</span>
+                                        <strong>{{ strtoupper(substr($product->brand ?: 'DESNET', 0, 12)) }}</strong>
+                                    </div>
+                                @endif
+                            </a>
+                            <div class="home-product-info">
+                                <span class="home-product-category">{{ $product->category->name ?? 'Hardware' }}</span>
+                                <a href="{{ route('store.product.detail', $product->slug) }}" class="home-product-name">{{ $product->name }}</a>
+                                <p class="home-product-brand">{{ $product->brand ?: 'DESNET Hardware' }}</p>
+                                <div class="home-product-price">Rp{{ number_format($product->price, 0, ',', '.') }}</div>
+                                <div class="home-product-bottom">
+                                    <span>
+                                        @if ($product->stock > 0)
+                                            <span class="home-stock-dot"></span>Stok tersedia
+                                        @else
+                                            <span class="home-stock-empty"></span>Stok habis
+                                        @endif
+                                    </span>
+                                    <a href="{{ route('store.product.detail', $product->slug) }}" class="home-product-detail">Detail →</a>
+                                </div>
+                            </div>
+                        </article>
+                    @empty
+                        <div class="home-empty">Belum ada produk tersedia.</div>
+                    @endforelse
+                </div>
+            </div>
+        </section>
+
+        <section class="home-section market-catalog-section" id="katalog">
+            <div class="home-container">
+                <div class="home-section-heading">
+                    <div>
+                        <span class="home-section-label">BELANJA HARDWARE</span>
+                        <h2>Katalog Produk</h2>
+                        <p>
+                            @if (request()->filled('category'))
+                                Menampilkan produk dari kategori yang dipilih.
+                            @else
+                                Telusuri seluruh produk aktif dari katalog DESNET.
+                            @endif
+                        </p>
+                    </div>
+                    @if (request()->filled('category'))
+                        <a href="{{ route('store.home') }}#katalog" class="home-view-link">Hapus filter kategori</a>
+                    @endif
+                </div>
+                <div class="home-product-grid">
+                    @forelse ($products as $product)
+                        <article class="home-product-card">
+                            <a href="{{ route('store.product.detail', $product->slug) }}" class="home-product-image">
+                                @if ($product->image)
+                                    <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" loading="lazy">
+                                @else
+                                    <div class="home-product-placeholder">
+                                        <span>HARDWARE</span>
+                                        <strong>{{ strtoupper(substr($product->brand ?: 'DESNET', 0, 12)) }}</strong>
+                                    </div>
+                                @endif
+                            </a>
+                            <div class="home-product-info">
+                                <span class="home-product-category">{{ $product->category->name ?? 'Hardware' }}</span>
+                                <a href="{{ route('store.product.detail', $product->slug) }}" class="home-product-name">{{ $product->name }}</a>
+                                <p class="home-product-brand">{{ $product->brand ?: 'DESNET Hardware' }}</p>
+                                <div class="home-product-price">Rp{{ number_format($product->price, 0, ',', '.') }}</div>
+                                <div class="home-product-bottom">
+                                    <span>
+                                        @if ($product->stock > 0)
+                                            <span class="home-stock-dot"></span>Stok tersedia
+                                        @else
+                                            <span class="home-stock-empty"></span>Stok habis
+                                        @endif
+                                    </span>
+                                    <a href="{{ route('store.product.detail', $product->slug) }}" class="home-product-detail">Detail →</a>
+                                </div>
+                            </div>
+                        </article>
+                    @empty
+                        <div class="home-empty">Produk tidak ditemukan. Coba ubah kata pencarian atau kategori.</div>
+                    @endforelse
+                </div>
+                @if ($products->hasPages())
+                    <div class="market-pagination">{{ $products->links() }}</div>
+                @endif
+            </div>
+        </section>
+    </main>
+    @else
     <main>
 
         <!-- HERO -->
@@ -171,56 +319,7 @@
             </div>
         </section>
 
-        <!-- CATEGORIES -->
-        <section class="home-section" id="kategori">
-            <div class="home-container">
-
-                <div class="home-section-heading" data-reveal="fade-up">
-                    <div>
-                        <span class="home-section-label">JELAJAHI PRODUK</span>
-                        <h2>Temukan Kategori Pilihan</h2>
-                        <p>
-                            Pilih perangkat berdasarkan kebutuhan
-                            infrastruktur teknologi bisnis Anda.
-                        </p>
-                    </div>
-
-                    <a href="{{ route('store.catalog') }}" class="home-view-link">
-                        Semua kategori →
-                    </a>
-                </div>
-
-                <div class="home-category-grid">
-                    @forelse ($categories as $category)
-                        <a
-                            href="{{ route('store.home', ['category' => $category->slug]) }}"
-                            class="home-category-card" data-reveal="fade-up"
-                        >
-                            @php
-                                $categoryIcons = ['network', 'server', 'router', 'monitor', 'cpu', 'wifi'];
-                            @endphp
-                            <div class="home-category-icon">
-                                <i data-lucide="{{ $categoryIcons[($loop->index) % count($categoryIcons)] }}"></i>
-                            </div>
-
-                            <div class="home-category-info">
-                                <h3>{{ $category->name }}</h3>
-                                <p>
-                                    {{ $category->description ?: 'Jelajahi produk kategori ini.' }}
-                                </p>
-                            </div>
-
-                            <span class="home-category-arrow">→</span>
-                        </a>
-                    @empty
-                        <div class="home-empty">
-                            Belum ada kategori produk tersedia.
-                        </div>
-                    @endforelse
-                </div>
-
-            </div>
-        </section>
+        @include('store.partials.category-grid', ['containerClass' => 'home-container'])
 
         <!-- FEATURED PRODUCTS -->
         <section class="home-section home-products-section" id="produk">
@@ -420,6 +519,7 @@
         </section>
 
     </main>
+    @endif
 
     <!-- FOOTER -->
     <footer class="home-footer">
@@ -435,30 +535,62 @@
                 </a>
 
                 <p>
-                    Platform katalog dan pengadaan hardware
-                    serta networking untuk kebutuhan teknologi bisnis.
+                    @if (session('auth_user.role') === 'customer')
+                        Temukan hardware dan perangkat networking untuk kebutuhan bisnis Anda.
+                    @elseif (session('auth_user.role') === 'admin')
+                        Dashboard administrasi produk dan pesanan DESNET.
+                    @else
+                        Platform katalog dan pengadaan hardware serta networking untuk kebutuhan teknologi bisnis.
+                    @endif
                 </p>
             </div>
 
             <div class="home-footer-column">
                 <h3>Jelajahi</h3>
                 <a href="{{ route('store.home') }}">Beranda</a>
-                <a href="{{ route('store.catalog') }}">Semua Produk</a>
-                <a href="#kategori">Kategori</a>
+                @if (session('auth_user.role') === 'customer')
+                    <a href="#kategori">Kategori Produk</a>
+                    <a href="#katalog">Katalog Produk</a>
+                @elseif (session('auth_user.role') === 'admin')
+                    <a href="{{ route('admin.dashboard') }}">Dashboard Admin</a>
+                    <a href="{{ route('store.catalog') }}">Katalog Produk</a>
+                @else
+                    <a href="{{ route('store.catalog') }}">Semua Produk</a>
+                    <a href="#kategori">Kategori</a>
+                @endif
             </div>
 
             <div class="home-footer-column">
-                <h3>Layanan</h3>
-                <a href="#layanan">Solusi Bisnis</a>
-                <a href="#tentang">Tentang DESNET</a>
-                <a href="#kontak">Kontak</a>
+                @if (session('auth_user.role') === 'customer')
+                    <h3>Belanja</h3>
+                    <a href="#produk-unggulan">Produk Unggulan</a>
+                    <a href="{{ route('store.cart') }}">Keranjang</a>
+                @elseif (session('auth_user.role') === 'admin')
+                    <h3>Administrasi</h3>
+                    <a href="{{ route('admin.dashboard') }}">Dashboard Admin</a>
+                @else
+                    <h3>Layanan</h3>
+                    <a href="#layanan">Solusi Bisnis</a>
+                    <a href="#tentang">Tentang DESNET</a>
+                    <a href="#kontak">Kontak</a>
+                @endif
             </div>
 
             <div class="home-footer-column">
-                <h3>Akun Pelanggan</h3>
-                <a href="{{ route('store.login') }}">Login</a>
-                <a href="{{ route('store.register') }}">Daftar Akun</a>
-                <a href="{{ route('store.cart') }}">Keranjang</a>
+                @if (session('auth_user.role') === 'customer')
+                    <h3>Akun Pelanggan</h3>
+                    <a href="{{ route('store.account') }}">Profil Saya</a>
+                    <a href="{{ route('store.orders.index') }}">Riwayat Pesanan</a>
+                    <a href="{{ route('store.catalog') }}">Semua Produk</a>
+                @elseif (session('auth_user.role') === 'admin')
+                    <h3>Akun Admin</h3>
+                    <a href="{{ route('admin.dashboard') }}">Dashboard Admin</a>
+                @else
+                    <h3>Akun Pelanggan</h3>
+                    <a href="{{ route('store.login') }}">Login</a>
+                    <a href="{{ route('store.register') }}">Daftar Akun</a>
+                    <a href="{{ route('store.cart') }}">Keranjang</a>
+                @endif
             </div>
 
         </div>

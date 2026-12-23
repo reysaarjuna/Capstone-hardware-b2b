@@ -19,9 +19,10 @@
     <!-- HEADER -->
     <header class="main-header">
         <div class="container header-content">
-            <a href="{{ route('store.home') }}" class="logo">
-                <span class="logo-icon">D</span>
-                <span>DESNET<span class="logo-light">HARDWARE</span></span>
+            <a href="{{ route('store.home') }}" class="catalog-logo auth-header-logo" aria-label="DESNET Hardware - Beranda">
+                <img src="{{ asset('images/desnet-logo.webp') }}" alt="DESNET">
+                <span class="catalog-logo-divider"></span>
+                <span class="catalog-logo-caption">HARDWARE<br><strong>SOLUTIONS</strong></span>
             </a>
 
             <div class="header-actions">
@@ -127,6 +128,11 @@
 
         </div>
     </main>
+
+    <footer class="store-auth-footer">
+        <span>© {{ date('Y') }} DESNET Hardware. </span>
+        <a href="{{ route('store.home') }}">Kembali ke beranda</a>
+    </footer>
 
 </body>
 </html>

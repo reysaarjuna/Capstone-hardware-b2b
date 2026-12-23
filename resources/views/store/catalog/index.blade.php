@@ -45,28 +45,15 @@
             </form>
 
             <div class="header-actions catalog-header-actions">
-                @if (session()->has('auth_token'))
-                    <a href="{{ route('store.account') }}" class="header-link catalog-header-link">
+                @include('store.partials.account-navigation', ['variant' => 'catalog'])
+                @if (session('auth_user.role') !== 'admin')
+                    <a href="{{ route('store.cart') }}" class="header-link catalog-header-link">
                         <span class="catalog-header-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="8" r="4"></circle></svg>
+                            <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
                         </span>
-                        <span><small>Akun</small><strong>Akun Saya</strong></span>
-                    </a>
-                @else
-                    <a href="{{ route('store.login') }}" class="header-link catalog-header-link">
-                        <span class="catalog-header-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="8" r="4"></circle></svg>
-                        </span>
-                        <span><small>Selamat datang</small><strong>Login / Daftar</strong></span>
+                        <span><small>Belanja Anda</small><strong>Keranjang</strong></span>
                     </a>
                 @endif
-
-                <a href="{{ route('store.cart') }}" class="header-link catalog-header-link">
-                    <span class="catalog-header-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-                    </span>
-                    <span><small>Belanja Anda</small><strong>Keranjang</strong></span>
-                </a>
             </div>
         </div>
     </header>
@@ -77,6 +64,11 @@
             <a href="{{ route('store.home') }}">Beranda</a>
             <a href="{{ route('store.home') }}#kategori">Kategori</a>
             <a href="{{ route('store.catalog') }}" class="active" aria-current="page">Semua Produk</a>
+            @if (session('auth_user.role') === 'customer')
+                <a href="{{ route('store.orders.index') }}">Pesanan Saya</a>
+            @elseif (session('auth_user.role') === 'admin')
+                <a href="{{ route('admin.dashboard') }}">Dashboard Admin</a>
+            @endif
             <a href="{{ route('store.home') }}#keunggulan">Tentang DESNET</a>
             <a href="{{ route('store.home') }}#kontak">Kontak</a>
         </div>

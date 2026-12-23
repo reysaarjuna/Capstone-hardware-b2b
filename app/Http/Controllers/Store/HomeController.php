@@ -39,6 +39,24 @@ class HomeController extends Controller
             });
         }
 
+        if ($request->session()->has('auth_token')) {
+            $featuredProducts = (clone $productQuery)
+                ->latest()
+                ->take(4)
+                ->get();
+
+            $products = (clone $productQuery)
+                ->latest()
+                ->paginate(12)
+                ->withQueryString();
+
+            return view('store.home', compact(
+                'categories',
+                'featuredProducts',
+                'products'
+            ));
+        }
+
         $products = $productQuery
             ->latest()
             ->take(8)

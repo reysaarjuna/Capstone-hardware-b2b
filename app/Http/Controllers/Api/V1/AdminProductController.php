@@ -29,9 +29,30 @@ class AdminProductController extends Controller
             return $response;
         }
 
-        $products = Product::with('category')
+        $filters = $request->validate([
+            'search' => ['nullable', 'string', 'max:100'],
+            'category_id' => ['nullable', 'integer', 'min:1'],
+            'status' => ['nullable', 'in:active,inactive'],
+        ]);
+
+        $query = Product::with('category');
+
+        if (!empty($filters['search'])) {
+            $query->where('name', 'like', '%' . $filters['search'] . '%');
+        }
+
+        if (!empty($filters['category_id'])) {
+            $query->where('category_id', $filters['category_id']);
+        }
+
+        if (isset($filters['status'])) {
+            $query->where('is_active', $filters['status'] === 'active');
+        }
+
+        $products = $query
             ->latest()
-            ->paginate(10);
+            ->paginate(10)
+            ->withQueryString();
 
         return response()->json([
             'message' => 'Daftar produk berhasil diambil.',
@@ -48,21 +69,19 @@ class AdminProductController extends Controller
 
         $validated = $request->validate([
             'category_id' => ['required', 'exists:categories,id'],
-            'name' => ['required', 'string', 'max:255'],
+            'name' => ['required', 'string', 'max:150'],
             'sku' => ['required', 'string', 'max:100', 'unique:products,sku'],
-            'brand' => ['nullable', 'string', 'max:255'],
+            'brand' => ['nullable', 'string', 'max:100'],
             'description' => ['nullable', 'string'],
-            'price' => ['required', 'numeric', 'min:0'],
-            'stock' => ['required', 'integer', 'min:0'],
+            'price' => ['required', 'numeric', 'decimal:0,2', 'min:0', 'max:9999999999999.99'],
+            'stock' => ['required', 'integer', 'min:0', 'max:4294967295'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
-            'weight' => ['nullable', 'numeric', 'min:0'],
-            'warranty' => ['nullable', 'string', 'max:255'],
+            'weight' => ['nullable', 'numeric', 'decimal:0,2', 'min:0', 'max:99999999.99'],
+            'warranty' => ['nullable', 'string', 'max:100'],
             'is_active' => ['sometimes', 'boolean'],
         ]);
 
-        $validated['slug'] = Str::slug(
-            $validated['name'] . '-' . $validated['sku']
-        );
+        $validated['slug'] = $this->productSlug($validated['name'], $validated['sku']);
 
         if ($request->hasFile('image')) {
             $validated['image'] = $request->file('image')
@@ -115,7 +134,7 @@ class AdminProductController extends Controller
 
         $validated = $request->validate([
             'category_id' => ['sometimes', 'required', 'exists:categories,id'],
-            'name' => ['sometimes', 'required', 'string', 'max:255'],
+            'name' => ['sometimes', 'required', 'string', 'max:150'],
             'sku' => [
                 'sometimes',
                 'required',
@@ -123,13 +142,13 @@ class AdminProductController extends Controller
                 'max:100',
                 Rule::unique('products', 'sku')->ignore($product->id)
             ],
-            'brand' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'brand' => ['sometimes', 'nullable', 'string', 'max:100'],
             'description' => ['sometimes', 'nullable', 'string'],
-            'price' => ['sometimes', 'required', 'numeric', 'min:0'],
-            'stock' => ['sometimes', 'required', 'integer', 'min:0'],
+            'price' => ['sometimes', 'required', 'numeric', 'decimal:0,2', 'min:0', 'max:9999999999999.99'],
+            'stock' => ['sometimes', 'required', 'integer', 'min:0', 'max:4294967295'],
             'image' => ['sometimes', 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
-            'weight' => ['sometimes', 'nullable', 'numeric', 'min:0'],
-            'warranty' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'weight' => ['sometimes', 'nullable', 'numeric', 'decimal:0,2', 'min:0', 'max:99999999.99'],
+            'warranty' => ['sometimes', 'nullable', 'string', 'max:100'],
             'is_active' => ['sometimes', 'boolean'],
         ]);
 
@@ -137,19 +156,30 @@ class AdminProductController extends Controller
             $name = $validated['name'] ?? $product->name;
             $sku = $validated['sku'] ?? $product->sku;
 
-            $validated['slug'] = Str::slug($name . '-' . $sku);
+            $validated['slug'] = $this->productSlug($name, $sku);
         }
 
+        $previousImage = $product->image;
+        $replacementImage = null;
+
         if ($request->hasFile('image')) {
-            if ($product->image) {
-                Storage::disk('public')->delete($product->image);
+            $replacementImage = $request->file('image')
+                ->store('products', 'public');
+
+            if (!is_string($replacementImage) || $replacementImage === '') {
+                return response()->json([
+                    'message' => 'Gambar produk gagal disimpan.',
+                ], 500);
             }
 
-            $validated['image'] = $request->file('image')
-                ->store('products', 'public');
+            $validated['image'] = $replacementImage;
         }
 
         $product->update($validated);
+
+        if ($replacementImage !== null && $previousImage) {
+            Storage::disk('public')->delete($previousImage);
+        }
 
         return response()->json([
             'message' => 'Produk berhasil diperbarui.',
@@ -179,5 +209,21 @@ class AdminProductController extends Controller
             'message' => 'Produk berhasil dinonaktifkan.',
             'data' => $product
         ]);
+    }
+
+    private function productSlug(string $name, string $sku): string
+    {
+        $slug = Str::slug($name . '-' . $sku);
+
+        if ($slug === '') {
+            $slug = 'product-' . substr(hash('sha256', $sku), 0, 12);
+        }
+
+        if (strlen($slug) > 180) {
+            $suffix = '-' . substr(hash('sha256', $sku), 0, 12);
+            $slug = rtrim(substr($slug, 0, 180 - strlen($suffix)), '-') . $suffix;
+        }
+
+        return $slug;
     }
 }

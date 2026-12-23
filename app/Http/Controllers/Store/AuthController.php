@@ -3,19 +3,21 @@
 namespace App\Http\Controllers\Store;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\Client\Response;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Validator;
 
 class AuthController extends Controller
 {
     /**
      * Menampilkan halaman login.
      */
-    public function showLogin()
+    public function showLogin(): View|RedirectResponse
     {
-        if (session()->has('auth_token')) {
-            return redirect()->route('store.account');
+        if ($destination = $this->authenticatedDestination()) {
+            return redirect()->to($destination);
         }
 
         return view('store.auth.login');
@@ -24,10 +26,10 @@ class AuthController extends Controller
     /**
      * Menampilkan halaman registrasi.
      */
-    public function showRegister()
+    public function showRegister(): View|RedirectResponse
     {
-        if (session()->has('auth_token')) {
-            return redirect()->route('store.account');
+        if ($destination = $this->authenticatedDestination()) {
+            return redirect()->to($destination);
         }
 
         return view('store.auth.register');
@@ -60,18 +62,22 @@ class AuthController extends Controller
                     ->onlyInput('email');
             }
 
-            $data = $response->json('data');
+            $identity = $this->authenticatedIdentity($response);
 
-            $request->session()->regenerate();
+            if ($identity === null) {
+                return back()
+                    ->withErrors([
+                        'email' => 'Identitas akun tidak dapat diverifikasi. Silakan coba kembali.',
+                    ])
+                    ->onlyInput('email');
+            }
 
-            session([
-                'auth_token' => $data['token'],
-                'auth_user' => $data['user'],
-            ]);
+            $this->startAuthenticatedSession($request, $identity);
 
-            return redirect()
-                ->route('store.account')
-                ->with('success', 'Login berhasil. Selamat datang!');
+            return $this->redirectAfterAuthentication(
+                $identity['user'],
+                'Login berhasil. Selamat datang!'
+            );
         } catch (\Exception $e) {
             return back()->withErrors([
                 'email' => 'Tidak dapat terhubung ke server. Silakan coba lagi.',
@@ -117,18 +123,24 @@ class AuthController extends Controller
                 );
             }
 
-            $data = $response->json('data');
+            $identity = $this->authenticatedIdentity($response);
 
-            $request->session()->regenerate();
+            if ($identity === null) {
+                return back()
+                    ->withErrors([
+                        'email' => 'Identitas akun tidak dapat diverifikasi. Silakan coba kembali.',
+                    ])
+                    ->withInput(
+                        $request->except(['password', 'password_confirmation'])
+                    );
+            }
 
-            session([
-                'auth_token' => $data['token'],
-                'auth_user' => $data['user'],
-            ]);
+            $this->startAuthenticatedSession($request, $identity);
 
-            return redirect()
-                ->route('store.account')
-                ->with('success', 'Registrasi berhasil. Selamat bergabung!');
+            return $this->redirectAfterAuthentication(
+                $identity['user'],
+                'Registrasi berhasil. Selamat bergabung!'
+            );
         } catch (\Exception $e) {
             report($e);
 
@@ -188,5 +200,69 @@ class AuthController extends Controller
 
         return redirect()->route('store.login')
             ->with('success', 'Anda berhasil logout.');
+    }
+
+    /**
+     * Resolve the authenticated identity only from the successful API response.
+     *
+     * @return array{token: string, user: array}|null
+     */
+    private function authenticatedIdentity(Response $response): ?array
+    {
+        $data = $response->json('data');
+        $user = is_array($data) ? ($data['user'] ?? null) : null;
+        $token = is_array($data) ? ($data['token'] ?? null) : null;
+
+        if (
+            ! is_array($user)
+            || ! is_string($token)
+            || trim($token) === ''
+            || ! is_numeric($user['id'] ?? null)
+            || ! is_string($user['name'] ?? null)
+            || ! is_string($user['email'] ?? null)
+            || ! in_array($user['role'] ?? null, ['admin', 'customer'], true)
+        ) {
+            return null;
+        }
+
+        return [
+            'token' => $token,
+            'user' => $user,
+        ];
+    }
+
+    /**
+     * @param  array{token: string, user: array}  $identity
+     */
+    private function startAuthenticatedSession(Request $request, array $identity): void
+    {
+        $request->session()->regenerate();
+        $request->session()->put([
+            'auth_token' => $identity['token'],
+            'auth_user' => $identity['user'],
+        ]);
+        $request->session()->forget('url.intended');
+    }
+
+    private function redirectAfterAuthentication(array $user, string $message): RedirectResponse
+    {
+        $route = $user['role'] === 'admin'
+            ? 'admin.dashboard'
+            : 'store.account';
+
+        return redirect()->route($route)->with('success', $message);
+    }
+
+    private function authenticatedDestination(): ?string
+    {
+        if (! session()->has('auth_token')) {
+            return null;
+        }
+
+        return match (data_get(session('auth_user'), 'role')) {
+            'admin' => route('admin.dashboard'),
+            'customer' => route('store.account'),
+            default => null,
+        };
     }
 }

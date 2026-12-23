@@ -7,6 +7,12 @@ use App\Http\Controllers\Store\ProductDetailController;
 use App\Http\Controllers\Store\AuthController;
 use App\Http\Controllers\Store\CartController;
 use App\Http\Controllers\Store\CheckoutController;
+use App\Http\Controllers\Store\AdminDashboardController;
+use App\Http\Controllers\Store\AdminProductController;
+use App\Http\Controllers\Store\AdminCategoryController;
+use App\Http\Controllers\Store\AdminOrderController;
+use App\Http\Controllers\Store\AdminReportController;
+use App\Http\Controllers\Store\CustomerOrderController;
 
 Route::get('/', [HomeController::class, 'index'])
     ->name('store.home');
@@ -38,6 +44,13 @@ Route::middleware('customer.auth')->group(function () {
     Route::get('/akun', [AuthController::class, 'profile'])
         ->name('store.account');
 
+    Route::get('/pesanan', [CustomerOrderController::class, 'index'])
+        ->name('store.orders.index');
+
+    Route::get('/pesanan/{orderNumber}', [CustomerOrderController::class, 'show'])
+        ->where('orderNumber', '[A-Za-z0-9-]+')
+        ->name('store.orders.show');
+
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('store.logout');
 
@@ -64,3 +77,68 @@ Route::middleware('customer.auth')->group(function () {
     Route::post('/checkout', [CheckoutController::class, 'store'])
         ->name('store.checkout.store');
 });
+
+Route::middleware(['customer.auth', 'admin.auth'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::get('/dashboard', [AdminDashboardController::class, 'index'])
+            ->name('dashboard');
+
+        Route::get('/dashboard/data', [AdminDashboardController::class, 'data'])
+            ->name('dashboard.data');
+
+        Route::get('/products', [AdminProductController::class, 'index'])
+            ->name('products.index');
+
+        Route::get('/products/data', [AdminProductController::class, 'data'])
+            ->name('products.data');
+
+        Route::post('/products', [AdminProductController::class, 'store'])
+            ->name('products.store');
+
+        Route::put('/products/{id}', [AdminProductController::class, 'update'])
+            ->whereNumber('id')
+            ->name('products.update');
+
+        Route::post('/products/{id}/deactivate', [AdminProductController::class, 'deactivate'])
+            ->whereNumber('id')
+            ->name('products.deactivate');
+
+        Route::get('/categories', [AdminCategoryController::class, 'index'])
+            ->name('categories.index');
+
+        Route::get('/orders', [AdminOrderController::class, 'index'])
+            ->name('orders.index');
+
+        Route::get('/orders/data', [AdminOrderController::class, 'data'])
+            ->name('orders.data');
+
+        Route::get('/orders/{orderNumber}/data', [AdminOrderController::class, 'show'])
+            ->where('orderNumber', '[A-Za-z0-9-]+')
+            ->name('orders.show');
+
+        Route::get('/reports', [AdminReportController::class, 'index'])
+            ->name('reports.index');
+
+        Route::get('/reports/data', [AdminReportController::class, 'data'])
+            ->name('reports.data');
+
+        Route::get('/categories/data', [AdminCategoryController::class, 'data'])
+            ->name('categories.data');
+
+        Route::post('/categories', [AdminCategoryController::class, 'store'])
+            ->name('categories.store');
+
+        Route::put('/categories/{id}', [AdminCategoryController::class, 'update'])
+            ->whereNumber('id')
+            ->name('categories.update');
+
+        Route::post('/categories/{id}/deactivate', [AdminCategoryController::class, 'deactivate'])
+            ->whereNumber('id')
+            ->name('categories.deactivate');
+
+        Route::post('/categories/{id}/delete', [AdminCategoryController::class, 'destroy'])
+            ->whereNumber('id')
+            ->name('categories.destroy');
+    });

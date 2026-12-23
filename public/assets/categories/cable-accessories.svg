@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" fill="none">
+  <defs>
+    <linearGradient id="cord" x1="111" y1="115" x2="337" y2="242" gradientUnits="userSpaceOnUse"><stop stop-color="#65a8d7"/><stop offset=".55" stop-color="#1769aa"/><stop offset="1" stop-color="#102b4e"/></linearGradient>
+    <linearGradient id="plug" x1="333" y1="190" x2="396" y2="230" gradientUnits="userSpaceOnUse"><stop stop-color="#e6eef5"/><stop offset="1" stop-color="#91a9bd"/></linearGradient>
+  </defs>
+  <ellipse cx="245" cy="270" fill="#16395C" opacity=".13" rx="142" ry="12"/>
+  <path d="M133 210c-39-29-24-87 23-98 45-11 82 25 65 60-15 32-64 23-58-5 5-23 42-20 41 2-1 16-21 20-29 9m62 28c-26-17-20-52 7-64 28-12 57 9 50 34-6 22-37 21-39 1-2-17 22-22 29-8" stroke="url(#cord)" stroke-linecap="round" stroke-width="12"/>
+  <path d="M217 168c26-20 38-14 55 2 13 13 22 20 41 16l33-14" stroke="url(#cord)" stroke-linecap="round" stroke-width="12"/>
+  <path d="m331 164 30-10 34 14-5 42-34 10-28-19 3-37Z" fill="url(#plug)" stroke="#7d97ac" stroke-width="3"/>
+  <path d="m361 154 1-16 30 13 3 17" fill="#d3e0ea" stroke="#7d97ac" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m369 163 1 8m8-5 1 8m8-5 1 8" stroke="#b48b45" stroke-linecap="round" stroke-width="3"/>
+  <path d="m87 193-19-9 8-28 22 5 7 15-18 17Zm4-32-3-18 16-1 4 19" fill="#d7e4ee" stroke="#8098ac" stroke-linejoin="round" stroke-width="3"/>
+  <path d="m79 160 1 7m9-5 1 8m8-6 1 8" stroke="#b48b45" stroke-linecap="round" stroke-width="3"/>
+  <path d="m156 236 28 9m46-1 28 6" stroke="#6b8ca8" stroke-linecap="round" stroke-width="4" opacity=".6"/>
+</svg>

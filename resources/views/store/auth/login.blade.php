@@ -17,9 +17,10 @@
 
     <header class="main-header">
         <div class="container header-content">
-            <a href="{{ route('store.home') }}" class="logo">
-                <span class="logo-icon">D</span>
-                <span>DESNET<span class="logo-light">HARDWARE</span></span>
+            <a href="{{ route('store.home') }}" class="catalog-logo auth-header-logo" aria-label="DESNET Hardware - Beranda">
+                <img src="{{ asset('images/desnet-logo.webp') }}" alt="DESNET">
+                <span class="catalog-logo-divider"></span>
+                <span class="catalog-logo-caption">HARDWARE<br><strong>SOLUTIONS</strong></span>
             </a>
 
             <div class="header-actions">
@@ -33,9 +34,9 @@
     <main class="auth-container">
         <div class="auth-card">
             <div class="auth-heading">
-                <span class="auth-eyebrow">CUSTOMER ACCOUNT</span>
+                <span class="auth-eyebrow">DESNET ACCOUNT</span>
                 <h1>Selamat Datang Kembali</h1>
-                <p>Login untuk melanjutkan aktivitas belanja Anda.</p>
+                <p>Login untuk melanjutkan ke layanan yang sesuai dengan akses akun Anda.</p>
             </div>
 
             @if (session('success'))
@@ -93,6 +94,11 @@
             </a>
         </div>
     </main>
+
+    <footer class="store-auth-footer">
+        <span>© {{ date('Y') }} DESNET Hardware. </span>
+        <a href="{{ route('store.home') }}">Kembali ke beranda</a>
+    </footer>
 
 </body>
 </html>

@@ -5,7 +5,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\V1\AdminUserController;
 use App\Http\Controllers\Api\V1\AdminReportController;
 use App\Http\Controllers\Api\V1\AdminDashboardController;
+use App\Http\Controllers\Api\V1\AdminOrderController;
 use App\Http\Controllers\Api\V1\AdminProductController;
+use App\Http\Controllers\Api\V1\AdminCategoryController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\ProductController;
 use App\Http\Controllers\Api\V1\CategoryController;
@@ -73,6 +75,10 @@ Route::prefix('v1')->group(function () {
 
         Route::get('/orders/{orderNumber}/tracking',[OrderController::class, 'trackOrder']);
 
+        // Read-only Admin Order Management
+        Route::get('/admin/orders', [AdminOrderController::class, 'index']);
+        Route::get('/admin/orders/{orderNumber}', [AdminOrderController::class, 'show']);
+
         // Admin Product Management
         Route::get('/admin/products', [AdminProductController::class, 'index']);
 
@@ -83,6 +89,13 @@ Route::prefix('v1')->group(function () {
         Route::put('/admin/products/{id}', [AdminProductController::class, 'update']);
 
         Route::post('/admin/products/{id}/deactivate', [AdminProductController::class, 'destroy']);
+
+        // Admin Category Management
+        Route::get('/admin/categories', [AdminCategoryController::class, 'index']);
+        Route::post('/admin/categories', [AdminCategoryController::class, 'store']);
+        Route::put('/admin/categories/{id}', [AdminCategoryController::class, 'update']);
+        Route::post('/admin/categories/{id}/deactivate', [AdminCategoryController::class, 'deactivate']);
+        Route::delete('/admin/categories/{id}', [AdminCategoryController::class, 'destroy']);
 
         Route::get('/admin/dashboard', [AdminDashboardController::class, 'index']);
 

@@ -9,14 +9,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('orders', function (Blueprint $table) {
-            $table->decimal('total', 15, 2)->default(0);
+            $table->decimal('total_amount', 15, 2);
         });
     }
 
     public function down(): void
     {
         Schema::table('orders', function (Blueprint $table) {
-            $table->dropColumn('total');
+            $table->dropColumn('total_amount');
         });
     }
 };

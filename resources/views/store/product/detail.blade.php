@@ -29,21 +29,13 @@
             </form>
 
             <div class="pd-header-actions">
-                @if (session()->has('auth_token'))
-                    <a href="{{ route('store.account') }}" class="pd-header-action">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 21a7 7 0 0 1 14 0"></path></svg>
-                        <span>Akun Saya</span>
-                    </a>
-                @else
-                    <a href="{{ route('store.login') }}" class="pd-header-action">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M5 21a7 7 0 0 1 14 0"></path></svg>
-                        <span>Masuk</span>
+                @include('store.partials.account-navigation', ['variant' => 'detail'])
+                @if (session('auth_user.role') !== 'admin')
+                    <a href="{{ route('store.cart') }}" class="pd-header-action">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+                        <span>Keranjang</span>
                     </a>
                 @endif
-                <a href="{{ route('store.cart') }}" class="pd-header-action">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
-                    <span>Keranjang</span>
-                </a>
             </div>
         </div>
     </header>
@@ -53,6 +45,11 @@
             <a href="{{ route('store.home') }}">Beranda</a>
             <a href="{{ route('store.home') }}#kategori">Kategori</a>
             <a href="{{ route('store.catalog') }}" class="is-active">Produk</a>
+            @if (session('auth_user.role') === 'customer')
+                <a href="{{ route('store.orders.index') }}">Pesanan Saya</a>
+            @elseif (session('auth_user.role') === 'admin')
+                <a href="{{ route('admin.dashboard') }}">Dashboard Admin</a>
+            @endif
             <a href="{{ route('store.home') }}#keunggulan">Tentang Kami</a>
             <a href="{{ route('store.home') }}#kontak">Kontak</a>
         </div>
